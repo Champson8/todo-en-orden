@@ -99,8 +99,6 @@ def mergeSort(arr):
     moves = 0
     i = 1
     while i < size:
-        previousArr = deepcopy(arr)
-
         for left in range(0, size, i * 2):
             mid = min(left + i - 1, size - 1)
             right = min(left + (i * 2) - 1, size - 1)
@@ -114,7 +112,7 @@ def mergeSort(arr):
 
 def quickSort(arr, startIdx=0, globalArr=None):
     if len(arr) <= 1:
-        return arr, 0
+        return arr
     globalArr = globalArr or arr
 
     pivot = arr[len(arr) // 2]
